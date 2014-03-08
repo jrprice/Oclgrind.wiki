@@ -14,8 +14,6 @@ Next, build and install with make:
     make install
 
 ### Post-Install
-Ensure that the ```lib``` directory in the Clang/SPIR generator build is covered by your dynamic library search path, adding it to ```[DY]LD_LIBRARY_PATH``` if necessary.
-
 If you have installed Oclgrind to a non-default location, you may wish to add the ```bin/``` directory to your ```PATH``` environment variable in order to make use of the ```oclgrind``` command.
 
 If you wish to use Oclgrind via the OpenCL ICD (optional), then you should also create an ICD loading point. To do this, create the file ```/etc/OpenCL/vendors/oclgrind.icd``` which should contain ```liboclgrind-icd.so``` (or ```.dylib``` on OS X), or the full path to this library if it isn't covered by your dynamic library search path.
