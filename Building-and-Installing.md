@@ -10,6 +10,7 @@ search path, you should specify the location of the generator using the ```--wit
     ./configure --prefix=$PWD/build/ --with-spir=PATH/TO/CLANG/SPIR/BUILD
 
 Next, build and install with make:
+
     make
     make install
 
@@ -27,10 +28,11 @@ If you wish to use Oclgrind via the OpenCL ICD (optional), then you should also 
 registry keys below, with the name set to the absolute path of the oclgrind-icd.dll library and the value set to 0.
 
 Key for 32-bit machines or 64-bit apps on a 64-bit machine:
-**HKEY_LOCAL_MACHINE\SOFTWARE\Khronos\OpenCL\Vendors**
+
+    HKEY_LOCAL_MACHINE\SOFTWARE\Khronos\OpenCL\Vendors
 
 Key for 32-bit apps on a 64-bit machine:
-**HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Khronos\OpenCL\Vendors**
+    HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Khronos\OpenCL\Vendors
 
 
 ### Additional Notes
