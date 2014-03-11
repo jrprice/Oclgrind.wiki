@@ -42,5 +42,5 @@ If you wish to use the OpenCL ICD and it is not already present on your system, 
 
 To build the OpenCL ICD on OS X, modify the ```CMakeLists.txt``` file such that the first comparison of ```${CMAKE_SYSTEM_NAME}``` with the string ```"Linux"``` instead compares to the string ```"Darwin"```. You can link OpenCL applications against the ICD by specifying ```-lOpenCL``` in your linker flags, instead of ```-framework OpenCL```. Apple's OpenCL implementation does not yet support the OpenCL ICD, and so applications linked in this way will not be able to use the Apple OpenCL platform. There is a [project here](https://github.com/jrprice/ocl_icd_wrapper) which allows the Apple OpenCL platform to be used via the ICD.
 
-If you encounter any problems whilst building Oclgrind, please raise issue on the GitHub Issues page:
+If you encounter any problems whilst building Oclgrind, please raise an issue on the GitHub Issues page:
 https://github.com/jrprice/Oclgrind/issues
