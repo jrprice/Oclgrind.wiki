@@ -12,6 +12,7 @@ search path, you should specify the location of the generator using the ```--wit
 Next, build and install with make:
 
     make
+    make check
     make install
 
 If you have installed Oclgrind to a non-default location, you may wish to add the ```bin/``` directory to your ```PATH``` environment variable in order to make use of the ```oclgrind``` command.
