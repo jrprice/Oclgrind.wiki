@@ -1,4 +1,4 @@
-As well as providing an interface via the OpenCL 1.2 runtime API, Oclgrind also has a lightweight method of running a single kernel in isolation from any OpenCL host code. This interface is provided via the `oclgrind-kernel` command, which takes as input a simulator file describing how to run the kernel. Most of the flags that are accepted by `oclgrind` are also accepted by `oclgrind-kernel` (use `--help` to see a full list of available options). 
+As well as providing an interface via the OpenCL 1.2 runtime API, Oclgrind also has a lightweight method of running a single kernel in isolation from any OpenCL host code. This interface is provided via the `oclgrind-kernel` command, which takes as input a simulator file describing how to run the kernel. Most of the flags that are accepted by `oclgrind` are also accepted by `oclgrind-kernel` (use `--help` to see a full list of available options). By default, `oclgrind-kernel` will not output anything, other than any errors it encounters when running the kernel. To dump the contents of global memory after the kernel has finished, use the `-g` flag.
 
 The format of the simulator file should follow this structure:
 
@@ -20,10 +20,30 @@ The format of the simulator file should follow this structure:
 * **global size**: This is a tuple specifying the global size (NDRange) you wish to run.
 * **local size**: This is a tuple specifying the local size (work-group size) you wish to use.
 
-TODO: Argument descriptors
-**WARNING: The format of these argument descriptors is likely to change when the method of specifying buffer contents is reworked.**
+### Argument Descriptors 
 
-By default, `oclgrind-kernel` will not output anything, other than any errors it encounters when running the kernel. To dump the contents of global memory after the kernel has finished, use the `-g` flag.
+**WARNING: The format of these argument descriptors is likely to change when this is reworked to become much easier to use.**
+
+Arguments are defined with a tag to indicate whether they are scalar values (`s`), buffers (`b`) or local memory (`l`). The tag is followed by a decimal integer specifying the size of the argument and then hex values specifying the value that each byte of the argument should take (little-endian). For example:
+
+A scalar `int` argument with the value 42 would be defined like this:
+
+    s 4
+    2A 00 00 00
+
+A `global int *` buffer with 4 elements with values from 256-259 would be defined like this:
+
+    b 16
+    00 01 00 00
+    01 01 00 00
+    02 01 00 00
+    03 01 00 00
+
+A 1KB local memory buffer would be defined like this (do not specify the contents of local memory arguments):
+
+    l 1024
+
+There is currently no way to define an image argument. This method of specifying kernel arguments is not ideal, since it is difficult to define large buffers or work-with floating point data types. This will be reworked at some point to make it much easier to use.
 
 ### Vector Addition Example
 
