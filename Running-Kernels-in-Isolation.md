@@ -96,8 +96,8 @@ We can write a simulator file with the following contents:
     00 00 00 00
 
     s 4
-    10 00 00 00
-Here we've initialised the first buffer (`a`) to contain the values 0-7, the second buffer (`b`) to contain the values 8-15, and the output buffer (`c`) to all zeros. The scalar `size` argument is set to 16.
+    08 00 00 00
+Here we've initialised the first buffer (`a`) to contain the values 0-7, the second buffer (`b`) to contain the values 8-15, and the output buffer (`c`) to all zeros. The scalar `size` argument is set to 8.
 
 When we run this with `oclgrind-kernel`, we get the following output:
 
