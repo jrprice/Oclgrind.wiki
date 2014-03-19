@@ -13,9 +13,6 @@ Invalid read of size 4 at global memory address 1000000000040
         At line 16 of input.cl
 ```
 
-### Interactive Debugging
-Oclgrind also supports a simple, GDB-style interactive debugger, which allows you to step through the execution of a kernel. To enable interactive mode, pass the ```-i``` flag to ```oclgrind```, _before_ the command you wish to run. The interactive debugger supports a limited subset of the commands available in GDB. Oclgrind will automatically break at the start of each kernel invocation, and also whenever it encounters an invalid memory access. Breakpoints for specific source lines can be set with the ```break``` command. Oclgrind will execute work-items to completion sequentially, but you can switch to a specific work-item with the ```workitem``` command. The ```print``` command will allow you to view the contents of a variable, and the ```*mem``` commands allow you to inspect regions of memory. For more information type ```help```.
-
 ### Using Oclgrind via the OpenCL ICD
 Oclgrind can also be used via the OpenCL ICD, as long as an ICD loading point has been created (see [here](https://github.com/jrprice/Oclgrind/wiki/Building-and-Installing)). If installed correctly, Oclgrind will appear as a platform when an application calls ```clGetPlatformIDs()```, alongside any other OpenCL platforms installed on your system. To enable interactive debugging when using the ICD, export the environment variable ```OCLGRIND_INTERACTIVE=1```.
 
