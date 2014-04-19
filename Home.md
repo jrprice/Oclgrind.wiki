@@ -6,7 +6,7 @@ The execution of kernels is simulated on an abstract OpenCL device. This device 
 At present, Oclgrind includes support for the following features:
 * Detecting memory access errors (such as reading/writing outside the bounds of an array)
 * Interactive kernel debugging
-* Barrier divergence detection
+* Detecting work-group divergence (barriers and async copies)
 * Data-race detection
 * Collecting histograms of instructions executed
 
