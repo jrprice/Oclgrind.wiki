@@ -59,15 +59,21 @@ Given the following integer vector addition kernel:
 
 We can write a simulator file with the following contents:
 
-    vecadd.cl
-    vecadd
-    8 1 1
-    4 1 1
+    vecadd.cl # File containing OpenCL program (can be OpenCL C or SPIR)
+    vecadd    # Name of kernel to run
+    8 1 1     # NDRange
+    4 1 1     # Work-group size
 
+    # First argument 'global int *a'
     <size=32 range=0:1:7>
+
+    # Second argument 'global int *b'
     <size=32 range=8:1:15>
+
+    # Third argument 'global int *c'
     <size=32 fill=0>
 
+    # Fourth argument 'int size'
     <size=4>
     8
 
