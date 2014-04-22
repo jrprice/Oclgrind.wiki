@@ -7,43 +7,42 @@ The format of the simulator file should follow this structure:
     global size
     local size
 
-    argument 0 descriptor
+    argument 0 definition
 
-    argument 1 descriptor
+    argument 1 definition
 
     ...
 
-    argument N descriptor
+    argument N definition
 
 * **kernel_file**: This is the filename containing the kernel you wish to run in either OpenCL C (.cl) or SPIR (.bc) form.
 * **kernel_name**: This is the name of the kernel you wish to run.
 * **global size**: This is a tuple specifying the global size (NDRange) you wish to run.
 * **local size**: This is a tuple specifying the local size (work-group size) you wish to use.
 
-### Argument Descriptors 
+Comments can be supplied using the `#` character, which will cause everything on the line following it to be ignored.
 
-**WARNING: The format of these argument descriptors is likely to change when this is reworked to become much easier to use.**
+### Argument Definitions
 
-Arguments are defined with a tag to indicate whether they are scalar values (`s`), buffers (`b`) or local memory (`l`). The tag is followed by a decimal integer specifying the size of the argument and then hex values specifying the value that each byte of the argument should take (little-endian). For example:
+All argument definitions begin with an argument header, which is enclosed in angle brackets (`<>`) and must be contained on a single line. An argument header consists of one or more whitespace delimited tokens that describe how the argument data should be generated, which are described below.
 
-A scalar `int` argument with the value 42 would be defined like this:
+* **size=_N_** - Specifies that the argument data should be _N_ bytes (_N_ is always interpreted as a decimal integer).
 
-    s 4
-    2A 00 00 00
+* **hex** - Specifies that argument data is interpreted as hexadecimal values.
 
-A `global int *` buffer with 4 elements with values from 256-259 would be defined like this:
+* **fill=_value_** - Generates the argument data and fills it with the given _value_.
 
-    b 16
-    00 01 00 00
-    01 01 00 00
-    02 01 00 00
-    03 01 00 00
+* **range=_start:inc:end_** - Generates the argument data with a values ranging from _start_ to _end_, in increments of _inc_. The number of values in this range must exactly match the argument size (with respect to the argument data type).
 
-A 1KB local memory buffer would be defined like this (do not specify the contents of local memory arguments):
+* **_type_** - Overrides the type used when interpreting argument data and parameters to the **fill** and **range** generators. Can be one of _char,uchar,short,ushort,int,uint,long,ulong,float,double_.
 
-    l 1024
+The **size** parameter is required for all arguments. For private memory arguments passed by-value, the size parameter must match the size of the argument data-type.
 
-There is currently no way to define an image argument. This method of specifying kernel arguments is not ideal, since it is difficult to define large buffers or work-with floating point data types. This will be reworked at some point to make it much easier to use.
+For private and global memory arguments, the argument data must be specified following the argument header, unless the **fill** or **range** data generators are used. The argument data consists of a set of whitespace delimited values and interpreted using the type of the kernel argument, unless overridden to a different type in the argument header. The number of values specified must exactly match the argument size (with respect to the argument data type).
+
+For local memory argument, the **size** parameter is the only valid parameter, and no argument data should follow the argument header.
+
+There is currently no way to define image and sampler arguments.
 
 ### Vector Addition Example
 
@@ -65,38 +64,13 @@ We can write a simulator file with the following contents:
     8 1 1
     4 1 1
 
-    b 32
-    00 00 00 00
-    01 00 00 00
-    02 00 00 00
-    03 00 00 00
-    04 00 00 00
-    05 00 00 00
-    06 00 00 00
-    07 00 00 00
+    <size=32 range=0:1:7>
+    <size=32 range=8:1:15>
+    <size=32 fill=0>
 
-    b 32
-    08 00 00 00
-    09 00 00 00
-    0A 00 00 00
-    0B 00 00 00
-    0C 00 00 00
-    0D 00 00 00
-    0E 00 00 00
-    0F 00 00 00
+    <size=4>
+    8
 
-    b 32
-    00 00 00 00
-    00 00 00 00
-    00 00 00 00
-    00 00 00 00
-    00 00 00 00
-    00 00 00 00
-    00 00 00 00
-    00 00 00 00
-
-    s 4
-    08 00 00 00
 Here we've initialised the first buffer (`a`) to contain the values 0-7, the second buffer (`b`) to contain the values 8-15, and the output buffer (`c`) to all zeros. The scalar `size` argument is set to 8.
 
 When we run this with `oclgrind-kernel`, we get the following output:
