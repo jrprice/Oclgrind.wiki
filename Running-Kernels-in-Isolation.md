@@ -30,13 +30,15 @@ All argument definitions begin with an argument header, which is enclosed in ang
 
 * **hex** - Specifies that argument data is interpreted as hexadecimal values.
 
+* **null** - Passes a null-pointer for a buffer argument. Not valid with any other argument descriptor.
+
 * **fill=_value_** - Generates the argument data and fills it with the given _value_.
 
 * **range=_start:inc:end_** - Generates the argument data with a values ranging from _start_ to _end_, in increments of _inc_. The number of values in this range must exactly match the argument size (with respect to the argument data type).
 
 * **_type_** - Overrides the type used when interpreting argument data and parameters to the **fill** and **range** generators. Can be one of _char,uchar,short,ushort,int,uint,long,ulong,float,double_.
 
-The **size** parameter is required for all arguments. For private memory arguments passed by-value, the size parameter must match the size of the argument data-type.
+The **size** parameter is required for all arguments, unless **null** is used. For private memory arguments passed by-value, the size parameter must match the size of the argument data-type.
 
 For private and global memory arguments, the argument data must be specified following the argument header, unless the **fill** or **range** data generators are used. The argument data consists of a set of whitespace delimited values and interpreted using the type of the kernel argument, unless overridden to a different type in the argument header. The number of values specified must exactly match the argument size (with respect to the argument data type).
 
