@@ -2,14 +2,14 @@
 Oclgrind requires that a SPIR-capable version of Clang is available on the system. The Khronos working group has created a [patched version of Clang 3.2 that can generate SPIR](https://github.com/KhronosGroup/SPIR), and this is the recommended version to use with Oclgrind (some SPIR functionality is now available in the LLVM trunk, but this has not yet been extensively tested with Oclgrind). Follow the instructions in the ```README.md``` file to build the Clang/SPIR generator. For best performance, it is recommended to build Clang for release mode, using ```CMAKE_BUILD_TYPE=RelWithDebInfo```.
 
 ### Building Oclgrind on Linux or OS X
-If you are building directly from the GitHub repository, you need to run 'autoreconf -i' to generate the necessary build files. This is not required if you are using a released source package.
+If you are building directly from the GitHub repository, you need to run `autoreconf -i` to generate the necessary build files. This is not required if you are using a released source package.
 
 Run ```./configure``` to generate the Makefile, optionally using ```--prefix=PATH``` to specify the target installation directory. If you don't have the Clang/SPIR generator includes and libraries on your
 search path, you should specify the location of the generator using the ```--with-spir=PATH```option. For example:
 
     ./configure --prefix=$PWD/build/ --with-spir=PATH/TO/CLANG/SPIR/BUILD
 
-This path should be the directory in which the Clang/SPIR generator is installed (e.g. the path specified to --prefix or CMAKE_INSTALL_PATH when you configured the generator).
+This path should be the directory in which the Clang/SPIR generator is installed (e.g. the path specified to `--prefix` or `CMAKE_INSTALL_PATH` when you configured the generator).
 
 Next, build and install with make:
 
