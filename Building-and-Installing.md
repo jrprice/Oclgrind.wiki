@@ -14,8 +14,8 @@ This path should be the directory in which the Clang/SPIR generator is installed
 Next, build and install with make:
 
     make
-    make check
     make install
+    make check
 
 If you have installed Oclgrind to a non-default location, you may wish to add the ```bin/``` directory to your ```PATH``` environment variable in order to make use of the ```oclgrind``` command.
 
@@ -37,6 +37,8 @@ Key for 32-bit machines or 64-bit apps on a 64-bit machine:
 Key for 32-bit apps on a 64-bit machine:
 
     HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\Khronos\OpenCL\Vendors
+
+CMake will generate a `RUN_TESTS` project in Visual Studio which can be used to verify that Oclgrind is working correctly. It is recommended to run this *after* installing Oclgrind so that the precompiled headers can be used during the tests.
 
 
 ### Additional Notes
