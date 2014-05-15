@@ -1,4 +1,4 @@
-As well as providing an interface via the OpenCL 1.2 runtime API, Oclgrind also has a lightweight method of running a single kernel in isolation from any OpenCL host code. This interface is provided via the `oclgrind-kernel` command, which takes as input a simulator file describing how to run the kernel. Most of the flags that are accepted by `oclgrind` are also accepted by `oclgrind-kernel` (use `--help` to see a full list of available options). By default, `oclgrind-kernel` will not output anything, other than any errors it encounters when running the kernel. To dump the contents of global memory after the kernel has finished, use the `-g` flag.
+As well as providing an interface via the OpenCL 1.2 runtime API, Oclgrind also has a lightweight method of running a single kernel in isolation from any OpenCL host code. This interface is provided via the `oclgrind-kernel` command, which takes as input a simulator file describing how to run the kernel. Most of the flags that are accepted by `oclgrind` are also accepted by `oclgrind-kernel` (use `--help` to see a full list of available options). By default, `oclgrind-kernel` will not output anything, other than any errors it encounters when running the kernel. Individual memory objects can be flagged for outputting after kernel execution, or the entire contents of global memory can be dumped with the `-g` flag.
 
 The format of the simulator file should follow this structure:
 
@@ -35,6 +35,8 @@ All argument definitions begin with an argument header, which is enclosed in ang
 * **fill=_value_** - Generates the argument data and fills it with the given _value_.
 
 * **range=_start:inc:end_** - Generates the argument data with a values ranging from _start_ to _end_, in increments of _inc_. The number of values in this range must exactly match the argument size (with respect to the argument data type).
+
+* **dump** - Outputs the contents of the memory object when the kernel execution is complete.
 
 * **_type_** - Overrides the type used when interpreting argument data and parameters to the **fill** and **range** generators. Can be one of _char,uchar,short,ushort,int,uint,long,ulong,float,double_.
 
@@ -73,41 +75,25 @@ We can write a simulator file with the following contents:
     <size=32 range=8:1:15>
 
     # Third argument 'global int *c'
-    <size=32 fill=0>
+    <size=32 fill=0 dump>
 
     # Fourth argument 'int size'
     <size=4>
     8
 
-Here we've initialised the first buffer (`a`) to contain the values 0-7, the second buffer (`b`) to contain the values 8-15, and the output buffer (`c`) to all zeros. The scalar `size` argument is set to 8.
+Here we've initialised the first buffer (`a`) to contain the values 0-7, the second buffer (`b`) to contain the values 8-15, and the output buffer (`c`) to all zeros. The scalar `size` argument is set to 8, and we've specified that the contents of `c` should be output when the kernel has finished.
 
 When we run this with `oclgrind-kernel`, we get the following output:
 
-    $ oclgrind-kernel -g vecadd.sim
-    Global Memory:
-    
-       1000000000000: 00 00 00 00
-       1000000000004: 01 00 00 00
-       1000000000008: 02 00 00 00
-       100000000000C: 03 00 00 00
-       1000000000010: 04 00 00 00
-       1000000000014: 05 00 00 00
-       1000000000018: 06 00 00 00
-       100000000001C: 07 00 00 00
-       2000000000000: 08 00 00 00
-       2000000000004: 09 00 00 00
-       2000000000008: 0A 00 00 00
-       200000000000C: 0B 00 00 00
-       2000000000010: 0C 00 00 00
-       2000000000014: 0D 00 00 00
-       2000000000018: 0E 00 00 00
-       200000000001C: 0F 00 00 00
-       3000000000000: 08 00 00 00
-       3000000000004: 0A 00 00 00
-       3000000000008: 0C 00 00 00
-       300000000000C: 0E 00 00 00
-       3000000000010: 10 00 00 00
-       3000000000014: 12 00 00 00
-       3000000000018: 14 00 00 00
-       300000000001C: 16 00 00 00
-Here we can see each of the three buffers (notice that different buffers can be identified by the most significant byte of the address), and can verify that the output buffer contains the correct result.
+    $ oclgrind-kernel vecadd.sim 
+
+    Argument 'c': 32 bytes
+      c[0] = 8
+      c[1] = 10
+      c[2] = 12
+      c[3] = 14
+      c[4] = 16
+      c[5] = 18
+      c[6] = 20
+      c[7] = 22
+Here we can see the contents of the `c` argument, and can verify that the buffer contains the correct result.
