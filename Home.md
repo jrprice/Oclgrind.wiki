@@ -9,6 +9,7 @@ At present, Oclgrind includes support for the following features:
 * Detecting work-group divergence (barriers and async copies)
 * Data-race detection
 * Collecting histograms of instructions executed
+* Logging OpenCL runtime API errors
 
 Oclgrind is being developed by James Price and Simon McIntosh-Smith of the University of Bristol, and is provided under a 3-clause BSD license. Contributions in the form of bug reports, feature suggestions and pull-requests are always welcome. Please get in touch by raising bugs on the [GitHub issues page](https://github.com/jrprice/Oclgrind/issues) or by [emailing the developer](mailto:j.price@bristol.ac.uk).
 
