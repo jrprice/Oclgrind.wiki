@@ -25,7 +25,7 @@ If you wish to use Oclgrind via the OpenCL ICD (optional), then you should also 
 ### Building Oclgrind on Windows
 A CMake build system is provided for building Oclgrind on Windows. At present, this only works with Visual Studio 2013 (or newer), and Windows 7.
 
-When configuring the CMake build, you will be prompted to supply a value for the ```SPIR_ROOT``` parameter. This should be set to the root directory of the Clang/SPIR generator installation, (for example ```C:\Program Files\LLVM```).
+When configuring the CMake build, you will be prompted to supply a value for the ```SPIR_ROOT``` parameter. This should be set to the root directory of the Clang/SPIR generator installation, (for example ```C:\Program Files\LLVM```). After configuring and generating with CMake, open the `Oclgrind.sln` solution in Visual Studio and build the `ALL_BUILD` target. Build the `INSTALL` target to install Oclgrind (this may require Administrator privileges).
 
 If you wish to use Oclgrind via the OpenCL ICD (optional), then you should also create an ICD loading point. To do this, you should add a ```REG_DWORD``` value to the Windows Registry under one or both of the
 registry keys below, with the name set to the absolute path of the ```oclgrind-icd.dll``` library and the value set to ```0```.
