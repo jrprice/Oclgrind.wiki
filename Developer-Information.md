@@ -6,11 +6,11 @@ TODO: More implementation details
 
 ### Oclgrind Core 
 
-This component lives in `src/core`, and produces the library `oclgrind-core`. Classes within this component are encapsulated in the `oclgrind` namespace. The header files defining the core classes will be installed to `INSTALL_PATH/include/oclgrind/`.
+This component lives in `src/core`, and produces the library `oclgrind`. Classes within this component are encapsulated in the `oclgrind` namespace. The header files defining the core classes will be installed to `INSTALL_PATH/include/oclgrind/`.
 
 ### OpenCL Runtime API
 
-The runtime lives in `src/runtime`, and produces the libraries `oclgrind` and `oclgrind-icd`. These libraries are almost identical; the only difference is that the ICD version adds underscores to the API functions to avoid clashing with the ICD loader. On Unix systems, an `oclgrind` script is also generated that uses `LD_PRELOAD/DYLD_INSERT_LIBRARIES` to force an application to run with Oclgrind (rather than the ICD or an alternative implementation).
+The runtime lives in `src/runtime`, and produces the libraries `oclgrind-rt` and `oclgrind-rt-icd`. These libraries are almost identical; the only difference is that the `-icd` version adds underscores to the API functions to avoid clashing with the ICD loader. On Unix systems, an `oclgrind` script is also generated that uses `LD_PRELOAD/DYLD_INSERT_LIBRARIES` to force an application to run with Oclgrind (rather than the ICD or an alternative implementation).
 
 ### Kernel Interface
 
