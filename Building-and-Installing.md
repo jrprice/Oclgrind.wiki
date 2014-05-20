@@ -19,7 +19,7 @@ Next, build and install with make:
 
 If you have installed Oclgrind to a non-default location, you may wish to add the ```bin/``` directory to your ```PATH``` environment variable in order to make use of the ```oclgrind``` command.
 
-If you wish to use Oclgrind via the OpenCL ICD (optional), then you should also create an ICD loading point. To do this, create the file ```/etc/OpenCL/vendors/oclgrind.icd``` which should contain ```liboclgrind-icd.so``` (or ```.dylib``` on OS X), or the full path to this library if it isn't covered by your dynamic library search path.
+If you wish to use Oclgrind via the OpenCL ICD (optional), then you should also create an ICD loading point. To do this, create the file ```/etc/OpenCL/vendors/oclgrind.icd``` which should contain ```liboclgrind-rt-icd.so``` (or ```.dylib``` on OS X), or the full path to this library if it isn't covered by your dynamic library search path.
 
 
 ### Building Oclgrind on Windows
@@ -28,7 +28,7 @@ A CMake build system is provided for building Oclgrind on Windows. At present, t
 When configuring the CMake build, you will be prompted to supply a value for the ```SPIR_ROOT``` parameter. This should be set to the root directory of the Clang/SPIR generator installation, (for example ```C:\Program Files\LLVM```). After configuring and generating with CMake, open the `Oclgrind.sln` solution in Visual Studio and build the `ALL_BUILD` target. Build the `INSTALL` target to install Oclgrind (this may require Administrator privileges).
 
 If you wish to use Oclgrind via the OpenCL ICD (optional), then you should also create an ICD loading point. To do this, you should add a ```REG_DWORD``` value to the Windows Registry under one or both of the
-registry keys below, with the name set to the absolute path of the ```oclgrind-icd.dll``` library and the value set to ```0```.
+registry keys below, with the name set to the absolute path of the ```oclgrind-rt-icd.dll``` library and the value set to ```0```.
 
 Key for 32-bit machines or 64-bit apps on a 64-bit machine:
 
