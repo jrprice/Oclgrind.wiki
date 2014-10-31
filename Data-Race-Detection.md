@@ -1,4 +1,4 @@
-Oclgrind has support for detecting when race conditions have occurred during the execution of a kernel. This feature is not enabled by default, and must be explicitly enabled by passing the ```--data-races``` flag to ```oclgrind```. There is a small performance penalty when detecting data-races and you may also experience significantly higher memory usage, so it is recommended to only run small problems when using this feature.
+Oclgrind has support for detecting when race conditions have occurred during the execution of a kernel. This feature is not enabled by default, and must be explicitly enabled by passing the ```--data-races``` flag to ```oclgrind``` (or exporting `OCLGRIND_DATA_RACES=1`). There is a small performance penalty when detecting data-races and you may also experience significantly higher memory usage, so it is recommended to only run small problems when using this feature.
 
 If Oclgrind encounters a data-race while executing your code, it will output a diagnostic message like this:
 
