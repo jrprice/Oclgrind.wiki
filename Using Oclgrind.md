@@ -25,6 +25,7 @@ Oclgrind can also be used via the OpenCL ICD, as long as an ICD loading point ha
 Oclgrind provides a number of command-line options to modify its behaviour. If you are using Oclgrind via the ICD interface, these options can also be specified via environment variables.
 
 
+***
 **--check-api** (or **OCLGRIND_CHECK_API=1**)  
 Report errors on API calls.
 
@@ -36,57 +37,68 @@ If any OpenCL API calls generate an an error code that isn't `CL_SUCCESS`, this 
         Dimension 0: local_work_size (64) does not divide global_work_size (1020)
 
 
+***
 **--data-races** (or **OCLGRIND_DATA_RACES=1**)  
 Enable [data-race detection](https://github.com/jrprice/Oclgrind/wiki/Data-Race-Detection)
 
 
+***
 **--dump-spir** (or **OCLGRIND_DUMP_SPIR=1**)  
 Dump SPIR to $TEMP/oclgrind_*.{ll,bc}
 
 This causes Oclgrind to dump out compiled OpenCL program objects in SPIR form to a temporary file, for debugging purposes.
 
 
+***
 **-h --help**  
 Display usage information
 
 
+***
 **--inst-counts** (or **OCLGRIND_INST_COUNTS=1**)  
 Output [histograms of instructions executed](https://github.com/jrprice/Oclgrind/wiki/Collecting-Profiling-Information)
 
 
+***
 **-i --interactive** (or **OCLGRIND_INTERACTIVE=1**)  
 Enable [interactive mode](https://github.com/jrprice/Oclgrind/wiki/Interactive-Debugging)
 
 
+***
 **--log** *LOGFILE* (or **OCLGRIND_LOG=** *LOGFILE*)  
 Redirect log/error messages to a file
 
 Any messages that Oclgrind generates during simulation are output to `stderr` by default. This options instructs Oclgrind to write these messages to *LOGFILE* instead.
 
 
+***
 **--max-errors** *NUM* (or **OCLGRIND_MAX_ERRORS=** *NUM*)  
 Limit the number of error/warning messages
 
 By default, Oclgrind will output the first 1000 error messages, and then suppress further output. This flag allows this limit to be changed.
 
 
+***
 **--plugins** *PLUGINS* (or **OCLGRIND_PLUGINS=** *PLUGINS*)  
 Load colon seperated list of plugin libraries
 
 This option provides Oclgrind with a colon separated list of dynamic libraries that Oclgrind should load as additional plugins. [More information about creating plugins can be found here](https://github.com/jrprice/Oclgrind/wiki/Creating-Plugins).
 
 
+***
 **-q --quick** (or **OCLGRIND_QUICK=1**)  
 Only run first and last work-group
 
 This causes Oclgrind to only simulate the first and last work-groups in each kernel invocation. This is useful if running the full kernel invocation would take too long, and only a quick sanity check is required.
 
 
+***
 **--uniform-writes**  
 Don't suppress uniform write-write data-races
 
 By default, Oclgrind will ignore data-races where the same data is being written by multiple work-items, since this situation occurs in real codes. This option prevents Oclgrind from filtering these types of races.
 
 
+***
 **-v --version**  
 Display version information
