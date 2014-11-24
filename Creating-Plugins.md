@@ -22,7 +22,7 @@ void workItemComplete(const WorkItem *workItem);
 ```
 
 
-Here is complete example plugin that simply prints out each instruction that is executed, and the work-item responsible:
+Here is an example plugin that simply prints out each instruction that is executed, and the work-item responsible:
 
 ```c++
 #include "oclgrind/Context.h"
