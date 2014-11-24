@@ -2,7 +2,7 @@
 
 Oclgrind provides a simple plugin interface that allows third-party developers to extend its functionality. This interface allows a plugin to be notified when various events occur within the simulator, such as an instruction being executed, memory being accessed, or work-group synchronisation constructs occurring.
 
-To create a plugin, simply extend the `oclgrind::Plugin` class, and override any of the virtual callback functions that you wish to handle.
+To create a plugin, simply extend the `oclgrind::Plugin` class, and override any of the virtual callback functions that you wish to handle. To produce a plugin that is available as a dynamically loadable library, you should also implement the function `void initializePlugins(oclgrind::Context *context)` with `extern "C"` linkage. This function should create an instance of your plugin class and register it with the Oclgrind context by calling `context->registerPlugin(myPlugin)`. This dynamic library can then be passed to the `--plugins` option (or `OCLGRIND_PLUGINS` environment variable) when running Oclgrind.
 
 The following callback functions are available to override:
 
