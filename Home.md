@@ -20,5 +20,6 @@ Oclgrind is being developed by James Price and Simon McIntosh-Smith of the Unive
 * [Data-Race Detection](https://github.com/jrprice/Oclgrind/wiki/Data-Race-Detection)
 * [Collecting Profiling Information](https://github.com/jrprice/Oclgrind/wiki/Collecting-Profiling-Information)
 * [Running Kernels in Isolation (oclgrind-kernel)](https://github.com/jrprice/Oclgrind/wiki/Running-Kernels-in-Isolation)
+* [Troubleshooting](https://github.com/jrprice/Oclgrind/wiki/Troubleshooting)
 
 For information about developing Oclgrind plugins, see [this page](https://github.com/jrprice/Oclgrind/wiki/Creating-Plugins).
