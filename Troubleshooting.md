@@ -1,0 +1,30 @@
+Some of the potential issues that you may encounter while using Oclgrind are detailed below. If you can't find the resolution to your problem here, please file a new issue on the [GitHub issue tracker](https://github.com/jrprice/Oclgrind/issues) to receive assistance.
+
+----
+
+**Precompiled header issues**
+
+Oclgrind uses precompiled header files to improve the performance of kernel compilation. These are Clang precompiled headers, which are quite fragile. Below are some of the common issues that occur with their respective resolutions. Alternatively, precompiled headers can be disabled completely by passing `--disable-pch`, or exporting `OCLGRIND_DISABLE_PCH=1`.
+
+    fatal error: file '/usr/local/lib/../include/oclgrind/clc.h' has been modified since the precompiled header was built
+
+This means that the modification time on the original header has changed, and Clang will subsequently refuse to use the precompiled header. This can happen if the Oclgrind include files were copied to a new location. On Unix systems, use `cp -p` to preserve file modification times (`mv` should also work).
+
+    WARNING: Unable to find precompiled header:
+    /usr/local/include/lib/../include/oclgrind//clc64.noopt.pch
+
+The precompiled headers are assumed to be in a directory relative to the Oclgrind libraries: `../include/oclgrind/`. If you have placed the headers somewhere else, you can tell Oclgrind where to look with the `--pch-dir` flag, or by exporting `OCLGRIND_PCH_DIR`.
+
+
+----
+
+**Inline Functions**
+
+The version of Clang currently used by Oclgrind does not produce correct code when user-defined functions are declared with the `inline` keyword. During kernel execution, you may receive an error such as this:
+
+    OCLGRIND FATAL ERROR (/home/jprice/Oclgrind/src/core/WorkItem.cpp:735)
+    Undefined function: FUNCTION
+
+To resolve this, remove the `inline` keyword from any user-defined function.
+
+----
