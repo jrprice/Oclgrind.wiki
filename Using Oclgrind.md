@@ -43,6 +43,11 @@ Enable [data-race detection](https://github.com/jrprice/Oclgrind/wiki/Data-Race-
 
 
 ***
+**--disasle-pch** (or **OCLGRIND_DISABLE_PCH=1**)  
+Disable the use of precompiled headers for compiling OpenCL C kernels.
+
+
+***
 **--dump-spir** (or **OCLGRIND_DUMP_SPIR=1**)  
 Dump SPIR to $TEMP/oclgrind_*.{ll,bc}
 
@@ -76,6 +81,11 @@ Any messages that Oclgrind generates during simulation are output to `stderr` by
 Limit the number of error/warning messages
 
 By default, Oclgrind will output the first 1000 error messages, and then suppress further output. This flag allows this limit to be changed.
+
+
+***
+**--pch-dir** *DIR* (or **OCLGRIND_PCH_DIR=** *PCH_DIR*)  
+Set the directory containing the precompiled headers used when compiling OpenCL C programs.
 
 
 ***
