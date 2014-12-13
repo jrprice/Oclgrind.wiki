@@ -8,8 +8,8 @@ The following callback functions are available to override:
 
 ```c++
 void instructionExecuted(const WorkItem *workItem, const llvm::Instruction *instruction, const TypedValue& result);
-void kernelBegin(KernelInvocation *kernelInvocation);
-void kernelEnd(KernelInvocation *kernelInvocation);
+void kernelBegin(const KernelInvocation *kernelInvocation);
+void kernelEnd(const KernelInvocation *kernelInvocation);
 void log(MessageType type, const char *message);
 void memoryAllocated(const Memory *memory, size_t address, size_t size);
 void memoryAtomic(const Memory *memory, const WorkItem *workItem, AtomicOp op, size_t address, size_t size);
