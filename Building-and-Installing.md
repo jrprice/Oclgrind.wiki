@@ -17,9 +17,9 @@ Next, build and install with make:
     make install
     make check
 
-If you have installed Oclgrind to a non-default location, you may wish to add the ```bin/``` directory to your ```PATH``` environment variable in order to make use of the ```oclgrind``` command.
+If you have installed Oclgrind to a non-default location, you may wish to add the ```bin/``` directory to your ```PATH``` environment variable in order to make use of the ```oclgrind``` command. You may also need to add the ```lib/``` directory to your ```[DY]LD_LIBRARY_PATH``` environment variable.
 
-If you wish to use Oclgrind via the OpenCL ICD (optional), then you should also create an ICD loading point. To do this, create the file ```/etc/OpenCL/vendors/oclgrind.icd``` which should contain ```liboclgrind-rt-icd.so``` (or ```.dylib``` on OS X), or the full path to this library if it isn't covered by your dynamic library search path.
+If you wish to use Oclgrind via the OpenCL ICD (optional), then you create an ICD loading point by copying the ```oclgrind.icd``` file from the build directory to ```/etc/OpenCL/vendors/```.
 
 
 ### Building Oclgrind on Windows
