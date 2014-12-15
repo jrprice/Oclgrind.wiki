@@ -1,3 +1,5 @@
+This page provides information about building Oclgrind from source. Binary packages for various operating systems are released periodically on the [GitHub Releases page](https://github.com/jrprice/Oclgrind/releases).
+
 ### Clang/SPIR Generator
 Oclgrind requires that a SPIR-capable version of Clang is available on the system. The Khronos working group has created a [patched version of Clang 3.2 that can generate SPIR](https://github.com/KhronosGroup/SPIR), and this is the recommended version to use with Oclgrind (some SPIR functionality is now available in the LLVM trunk, but this has not yet been extensively tested with Oclgrind). Follow the instructions in the ```README.md``` file to build the Clang/SPIR generator. For best performance, it is recommended to build Clang for release mode, using ```CMAKE_BUILD_TYPE=RelWithDebInfo```.
 
