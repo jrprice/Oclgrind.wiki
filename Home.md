@@ -1,13 +1,13 @@
 ### About Oclgrind
-Oclgrind is an open source SPIR interpreter and OpenCL device simulator. The core of this project is an interpreter for [SPIR](http://www.khronos.org/spir), which can simulate the execution of an OpenCL kernel running on a virtual OpenCL device. This project aims to provide a platform with which a variety of useful tools can be created to aid OpenCL application development.
+Oclgrind is an open source SPIR interpreter and OpenCL device simulator. The core of this project is an interpreter for [SPIR](http://www.khronos.org/spir), which can simulate the execution of an OpenCL kernel running on a virtual OpenCL device. Oclgrind is designed to be extensible and aims to provide a platform with which a variety of useful tools can be created to aid OpenCL application development.
 
 The execution of kernels is simulated on an abstract OpenCL device. This device exhibits the properties of the OpenCL execution model; it has four distinct memory address spaces and is aware of work-items, work-groups and the various execution and synchronisation constructs available within OpenCL. The simulation does _not_ model any architecture specific properties such as SIMD execution or cache hierarchies. This means that the execution of kernels within Oclgrind is semantically correct with respect to the OpenCL standard, but completely architecture agnostic. An implementation of the OpenCL 1.2 runtime API is provided as a frontend, allowing existing OpenCL applications to target the simulator without requiring any modifications.
 
 At present, Oclgrind includes support for the following features:
 * Detecting memory access errors (such as reading/writing outside the bounds of an array)
+* Data-race detection
 * Interactive kernel debugging
 * Detecting work-group divergence (barriers and async copies)
-* Data-race detection
 * Collecting histograms of instructions executed
 * Logging OpenCL runtime API errors
 
