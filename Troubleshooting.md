@@ -28,3 +28,12 @@ The version of Clang currently used by Oclgrind does not produce correct code wh
 To resolve this, remove the `inline` keyword from any user-defined function.
 
 ----
+
+
+**(source not available) when using PyOpenCL**
+
+PyOpenCL caches compiled OpenCL programs for future runs of the same application. Oclgrind needs the program source in order to show source info when producing error messages and interactive debugging. Therefore, you should disable the compiler cache when running PyOpenCL applications with Oclgrind, by setting the `PYOPENCL_NO_CACHE` environment variable:
+
+    PYOPENCL_NO_CACHE=1 oclgrind python application.py
+
+----
