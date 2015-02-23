@@ -7,19 +7,24 @@ To create a plugin, simply extend the `oclgrind::Plugin` class, and override any
 The following callback functions are available to override:
 
 ```c++
+void hostMemoryLoad(const Memory *memory, size_t address, size_t size);
+void hostMemoryStore(const Memory *memory, size_t address, size_t size, const uint8_t *storeData);
 void instructionExecuted(const WorkItem *workItem, const llvm::Instruction *instruction, const TypedValue& result);
 void kernelBegin(const KernelInvocation *kernelInvocation);
 void kernelEnd(const KernelInvocation *kernelInvocation);
 void log(MessageType type, const char *message);
-void memoryAllocated(const Memory *memory, size_t address, size_t size);
-void memoryAtomic(const Memory *memory, const WorkItem *workItem, AtomicOp op, size_t address, size_t size);
+void memoryAllocated(const Memory *memory, size_t address, size_t size, cl_mem_flags flags);
+void memoryAtomicLoad(const Memory *memory, const WorkItem *workItem, AtomicOp op, size_t address, size_t size);
+void memoryAtomicStore(const Memory *memory, const WorkItem *workItem, AtomicOp op, size_t address, size_t size);
 void memoryDeallocated(const Memory *memory, size_t address);
 void memoryLoad(const Memory *memory, const WorkItem *workItem, size_t address, size_t size);
 void memoryLoad(const Memory *memory, const WorkGroup *workGroup, size_t address, size_t size);
 void memoryStore(const Memory *memory, const WorkItem *workItem, size_t address, size_t size, const uint8_t *storeData);
 void memoryStore(const Memory *memory, const WorkGroup *workGroup, size_t address, size_t size, const uint8_t *storeData);
 void workGroupBarrier(const WorkGroup *workGroup, uint32_t flags);
+void workGroupBegin(const WorkGroup *workGroup);
 void workGroupComplete(const WorkGroup *workGroup);
+void workItemBegin(const WorkItem *workItem);
 void workItemComplete(const WorkItem *workItem);
 ```
 
@@ -37,7 +42,7 @@ public:
   InstPrinter(const oclgrind::Context *context) : oclgrind::Plugin(context){};
   void instructionExecuted(const oclgrind::WorkItem *workItem,
                            const llvm::Instruction *instruction,
-                           const oclgrind::TypedValue& result)
+                           const oclgrind::TypedValue& result) override
   {
     std::cout << "Work-Item " << workItem->getGlobalID() << ": ";
     oclgrind::dumpInstruction(std::cout, instruction);
