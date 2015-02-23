@@ -37,3 +37,10 @@ PyOpenCL caches compiled OpenCL programs for future runs of the same application
     PYOPENCL_NO_CACHE=1 oclgrind python application.py
 
 ----
+
+
+**CL_MEM_OBJECT_ALLOCATION_FAILURE when running in 32-bit mode**
+
+When compiled for 32-bit machines, Oclgrind currently has a limit on global memory allocations of 16MB. It can support up to 256 buffers at this size. If larger memory buffers are required, please use the 64-bit version of Oclgrind.
+
+----
