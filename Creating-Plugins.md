@@ -60,3 +60,5 @@ extern "C"
 ```
 
 Additional example plugins can be found in `src/plugins/` (note that these plugins are compiled into Oclgrind and do not have dynamic plugin loading points).
+
+The simulation performed by Oclgrind uses multithreading to improve performance, which means that the plugin callbacks may be called from multiple host threads. Plugins need to implement their callbacks in a thread safe manner, or signal to Oclgrind that they are not thread safe by override the `Plugin::isThreadSafe()` function and returning `false`. The latter approach will cause the entire simulation to be serialised.
