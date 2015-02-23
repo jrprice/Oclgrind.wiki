@@ -26,6 +26,11 @@ Oclgrind provides a number of command-line options to modify its behaviour. If y
 
 
 ***
+**--build-options** *OPTIONS* (or **OCLGRIND_BUILD_OPTIONS=** *OPTIONS*)  
+Append additional compiler options to the OpenCL C compiler.
+
+
+***
 **--check-api** (or **OCLGRIND_CHECK_API=1**)  
 Report errors on API calls.
 
@@ -81,6 +86,11 @@ Any messages that Oclgrind generates during simulation are output to `stderr` by
 Limit the number of error/warning messages
 
 By default, Oclgrind will output the first 1000 error messages, and then suppress further output. This flag allows this limit to be changed.
+
+
+***
+**--num-threads** *NUM* (or **OCLGRIND_NUM_THREADS=** *NUM*)  
+Set the number of worker threads to be used by the simulation (defaults to the number of hardware threads available.)
 
 
 ***
