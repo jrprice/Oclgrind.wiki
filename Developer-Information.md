@@ -22,9 +22,9 @@ This component lives in `src/kernel`, and produces the binary `oclgrind-kernel`.
 
 There are two build systems used in Oclgrind: autotools and CMake.
 
-### Clang/SPIR Generator
+### LLVM/Clang
 
-At present, Oclgrind has only been tested with [patched version of Clang 3.2](https://github.com/KhronosGroup/SPIR) that compiles OpenCL C to SPIR, released by the Khronos Group. In the future, the intention is to modify Oclgrind to build with newer versions of LLVM that support SPIR generation out-of-the-box.
+Oclgrind is configured to build against LLVM 3.6 or newer, and employs nightly testing to ensure that it is kept up to date with LLVM trunk.
 
 ### Precompiled Headers
 
