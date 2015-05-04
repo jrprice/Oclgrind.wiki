@@ -11,7 +11,7 @@ If you are building directly from the GitHub repository, you need to run `autore
 Run ```./configure``` to generate the Makefile, optionally using ```--prefix=PATH``` to specify the target installation directory. If you don't have the LLVM/Clang includes and libraries on your
 search path, you should specify the location of the generator using the ```--with-llvm=PATH```option. For example:
 
-    ./configure --prefix=$PWD/build/ --with-llvm=PATH/TO/CLANG/SPIR/BUILD
+    ./configure --prefix=$PWD/build/ --with-llvm=PATH/TO/LLVM/INSTALL
 
 This path should be the directory in which LLVM is installed (e.g. the path specified to `--prefix` or `CMAKE_INSTALL_PATH` when LLVM was built).
 
