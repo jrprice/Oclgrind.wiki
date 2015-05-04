@@ -11,7 +11,7 @@ Oclgrind uses precompiled header files to improve the performance of kernel comp
 This means that the modification time on the original header has changed, and Clang will subsequently refuse to use the precompiled header. This can happen if the Oclgrind include files were copied to a new location. On Unix systems, use `cp -p` to preserve file modification times (`mv` should also work).
 
     WARNING: Unable to find precompiled header:
-    /usr/local/include/lib/../include/oclgrind//clc64.noopt.pch
+    /usr/local/include/lib/../include/oclgrind//clc64.pch
 
 The precompiled headers are assumed to be in a directory relative to the Oclgrind libraries: `../include/oclgrind/`. If you have placed the headers somewhere else, you can tell Oclgrind where to look with the `--pch-dir` flag, or by exporting `OCLGRIND_PCH_DIR`.
 
@@ -20,12 +20,14 @@ The precompiled headers are assumed to be in a directory relative to the Oclgrin
 
 **Inline Functions**
 
-The version of Clang currently used by Oclgrind does not produce correct code when user-defined functions are declared with the `inline` keyword. During kernel execution, you may receive an error such as this:
+During kernel creation, you may receive an error such as this:
 
-    OCLGRIND FATAL ERROR (/home/jprice/Oclgrind/src/core/WorkItem.cpp:735)
-    Undefined function: FUNCTION
+    OCLGRIND FATAL ERROR (../src/core/WorkItem.cpp:1493)
+    Undefined external function: user_function
 
-To resolve this, remove the `inline` keyword from any user-defined function.
+This is potentially caused by misuse of the `inline` keyword, which in C99 (from which OpenCL C is derived) behaves differently than in C++ or in GCC's C89 mode. In short, `inline` is *not* simply an function attribute that can be added to give a hint to the compiler, and using it like this will cause the above error. See more [http://clang.llvm.org/compatibility.html#inline](here).
+
+To resolve this, remove the `inline` keyword from any user-defined function, declare them as `static inline`, or provide a second, external, non-inline definition of your function.
 
 ----
 
