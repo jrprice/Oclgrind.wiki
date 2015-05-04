@@ -5,15 +5,15 @@ The simplest way of using Oclgrind is via the ```oclgrind``` command. This comma
 
 If an OpenCL kernel performs an invalid memory access when running with Oclgrind, the details of the error will be printed to ```stderr```. For example, a kernel that reads past the end of a buffer may produce this error message:
 ```
-Invalid read of size 4 at global memory address 1000000000040
-        Work-item:  Global(16,0,0) Local(0,0,0)
-        Work-group: (16,0,0)
-        Kernel:     vecadd
-        %tmp8 = load float addrspace(1)* %tmp7, align 4, !dbg !47
-        At line 16 of input.cl
+Invalid write of size 4 at global memory address 0x1000000000040
+        Kernel:  vecadd
+        Entity:  Global(16,0,0) Local(0,0,0) Group(16,0,0)
+        store i32 %tmp9, i32 addrspace(1)* %tmp15, align 4
+        At line 4 of input.cl
+          c[i] = a[i] + b[i]
 ```
 
-Since it is interpreting an abstract intermediate representation and bounds-checking each memory access, Oclgrind will run very slowly (typically a few orders of magnitude slower than a regular CPU implementation). Therefore, it is recommended to run your application with a small problem if possible.
+Since it is interpreting an abstract intermediate representation and bounds-checking each memory access, Oclgrind will run quite slowly (typically a couple of orders of magnitude slower than a regular CPU implementation). Therefore, it is recommended to run your application with a small problem if possible.
 
 
 ### Using Oclgrind via the OpenCL ICD
