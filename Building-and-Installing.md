@@ -1,19 +1,18 @@
 This page provides information about building Oclgrind from source. Binary packages for various operating systems are released periodically on the [GitHub Releases page](https://github.com/jrprice/Oclgrind/releases).
 
 ### Prerequisites
-To build this project, you will require the LLVM and Clang 3.6 development libraries and headers. With some modifications, it may also be possible to use other versions of LLVM. If building LLVM from source, it is recommended to enable optimizations to improve the performance of Oclgrind (configure with ```--enable-optimized```, or set ```CMAKE_BUILD_TYPE``` to ```RelWithDebInfo```).
+To build this project, you will require LLVM and Clang 3.6 (or newer) development libraries and headers. With some modifications, it may also be possible to use older versions of LLVM. If building LLVM from source, it is recommended to enable optimizations to improve the performance of Oclgrind (configure with ```--enable-optimized```, or set ```CMAKE_BUILD_TYPE``` to ```RelWithDebInfo```).
 
 You will also need a compiler that supports C++11.
 
 ### Building Oclgrind on Linux or OS X
 If you are building directly from the GitHub repository, you need to run `autoreconf -i` to generate the necessary build files. This is not required if you are using a released source package.
 
-Run ```./configure``` to generate the Makefile, optionally using ```--prefix=PATH``` to specify the target installation directory. If you don't have the LLVM/Clang includes and libraries on your search path, you should specify the location of the generator using the ```--with-llvm=PATH```option. For example:
+Run ```./configure``` to generate the Makefile, optionally using ```--prefix=PATH``` to specify the target installation directory. If you don't have the LLVM includes and libraries on your search path, you should specify the location of the generator using the ```--with-llvm=PATH```option. For example:
 
     ./configure --prefix=$PWD/build/ --with-llvm=PATH/TO/LLVM/INSTALL
 
-This path should be the directory in which LLVM is installed (e.g. the path specified to `--prefix` or `CMAKE_INSTALL_PATH` when LLVM was built). If the Clang includes and libraries are not on your search
-path or in the same location as LLVM, you can use the `--with-clang=PATH` option to specify its root directory.
+This path should be the directory in which LLVM is installed (e.g. the path specified to `--prefix` or `CMAKE_INSTALL_PATH` when LLVM was built). If the Clang includes and libraries are not on your search path or in the same location as LLVM, you can use the `--with-clang=PATH` option to specify its root directory.
 
 Next, build and install with make:
 
@@ -29,7 +28,7 @@ If you wish to use Oclgrind via the OpenCL ICD (optional), then you should creat
 ### Building Oclgrind on Windows
 A CMake build system is provided for building Oclgrind on Windows. At present, this only works with Visual Studio 2013 (or newer), and Windows 7.
 
-When configuring the CMake build, you may be prompted to supply a value for the ```LLVM_DIR``` parameter. This should be set to the directory containing your LLVM installations's ```LLVMConfig.cmake``` file, (for example ```C:\Program Files\LLVM\share\llvm\cmake\```). If Clang is installed separately to LLVM, then you will also be prompted to supply a path in the `CLANG_ROOT` variable, which should be the root of your Clang installation (containing the `bin/`, `lib/` and `include/` directories).
+When configuring the CMake build, you may be prompted to supply a value for the ```LLVM_DIR``` parameter. This should be set to the directory containing your LLVM installation's ```LLVMConfig.cmake``` file, (for example ```C:\Program Files\LLVM\share\llvm\cmake\```). If Clang is installed separately to LLVM, then you will also be prompted to supply a path in the `CLANG_ROOT` variable, which should be the root of your Clang installation (containing the `bin/`, `lib/` and `include/` directories).
 
 After configuring and generating with CMake, open the `Oclgrind.sln` solution in Visual Studio and build the `ALL_BUILD` target. Build the `INSTALL` target to install Oclgrind (this may require Administrator privileges).
 
