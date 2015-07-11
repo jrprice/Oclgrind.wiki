@@ -32,6 +32,8 @@ All argument definitions begin with an argument header, which is enclosed in ang
 
 * **null** - Passes a null-pointer for a buffer argument. Not valid with any other argument descriptor.
 
+* **noinit** - Leave the contents of a buffer uninitialised.
+
 * **fill=_value_** - Generates the argument data and fills it with the given _value_.
 
 * **range=_start:inc:end_** - Generates the argument data with a values ranging from _start_ to _end_, in increments of _inc_. The number of values in this range must exactly match the argument size (with respect to the argument data type).
@@ -42,7 +44,7 @@ All argument definitions begin with an argument header, which is enclosed in ang
 
 The **size** parameter is required for all arguments, unless **null** is used. For private memory arguments passed by-value, the size parameter must match the size of the argument data-type.
 
-For private and global memory arguments, the argument data must be specified following the argument header, unless the **fill** or **range** data generators are used. The argument data consists of a set of whitespace delimited values and interpreted using the type of the kernel argument, unless overridden to a different type in the argument header. The number of values specified must exactly match the argument size (with respect to the argument data type).
+For global memory buffers and arguments passed by value, the argument data must be specified following the argument header, unless **noinit** or the **fill** and **range** data generators are used. The argument data consists of a set of whitespace delimited values and interpreted using the type of the kernel argument, unless overridden to a different type in the argument header. The number of values specified must exactly match the argument size (with respect to the argument data type).
 
 For local memory argument, the **size** parameter is the only valid parameter, and no argument data should follow the argument header.
 
