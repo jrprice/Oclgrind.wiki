@@ -8,12 +8,12 @@ You will also need a compiler that supports C++11.
 ### Building Oclgrind on Linux or OS X
 If you are building directly from the GitHub repository, you need to run `autoreconf -i` to generate the necessary build files. This is not required if you are using a released source package.
 
-Run ```./configure``` to generate the Makefile, optionally using ```--prefix=PATH``` to specify the target installation directory. If you don't have the LLVM/Clang includes and libraries on your
-search path, you should specify the location of the generator using the ```--with-llvm=PATH```option. For example:
+Run ```./configure``` to generate the Makefile, optionally using ```--prefix=PATH``` to specify the target installation directory. If you don't have the LLVM/Clang includes and libraries on your search path, you should specify the location of the generator using the ```--with-llvm=PATH```option. For example:
 
     ./configure --prefix=$PWD/build/ --with-llvm=PATH/TO/LLVM/INSTALL
 
-This path should be the directory in which LLVM is installed (e.g. the path specified to `--prefix` or `CMAKE_INSTALL_PATH` when LLVM was built).
+This path should be the directory in which LLVM is installed (e.g. the path specified to `--prefix` or `CMAKE_INSTALL_PATH` when LLVM was built). If the Clang includes and libraries are not on your search
+path or in the same location as LLVM, you can use the `--with-clang=PATH` option to specify its root directory.
 
 Next, build and install with make:
 
@@ -29,7 +29,9 @@ If you wish to use Oclgrind via the OpenCL ICD (optional), then you should creat
 ### Building Oclgrind on Windows
 A CMake build system is provided for building Oclgrind on Windows. At present, this only works with Visual Studio 2013 (or newer), and Windows 7.
 
-When configuring the CMake build, you may be prompted to supply a value for the ```LLVM_DIR``` parameter. This should be set to the directory containing your LLVM installations's ```LLVMConfig.cmake``` file, (for example ```C:\Program Files\LLVM\share\llvm\cmake\```). After configuring and generating with CMake, open the `Oclgrind.sln` solution in Visual Studio and build the `ALL_BUILD` target. Build the `INSTALL` target to install Oclgrind (this may require Administrator privileges).
+When configuring the CMake build, you may be prompted to supply a value for the ```LLVM_DIR``` parameter. This should be set to the directory containing your LLVM installations's ```LLVMConfig.cmake``` file, (for example ```C:\Program Files\LLVM\share\llvm\cmake\```). If Clang is installed separately to LLVM, then you will also be prompted to supply a path in the `CLANG_ROOT` variable, which should be the root of your Clang installation (containing the `bin/`, `lib/` and `include/` directories).
+
+After configuring and generating with CMake, open the `Oclgrind.sln` solution in Visual Studio and build the `ALL_BUILD` target. Build the `INSTALL` target to install Oclgrind (this may require Administrator privileges).
 
 If you wish to use Oclgrind via the OpenCL ICD (optional), then you should also create an ICD loading point. To do this, you should add a ```REG_DWORD``` value to the Windows Registry under one or both of the
 registry keys below, with the name set to the absolute path of the ```oclgrind-rt-icd.dll``` library and the value set to ```0```.
@@ -46,9 +48,9 @@ CMake will generate a `RUN_TESTS` project in Visual Studio which can be used to 
 
 
 ### Additional Notes
-If you wish to use the OpenCL ICD and it is not already present on your system, you can download and build the sources from [here](http://www.khronos.org/registry/cl/).
+If you wish to use the OpenCL ICD loader and it is not already present on your system, you can download and build the sources from [here](http://www.khronos.org/registry/cl/).
 
-To build the OpenCL ICD on OS X, modify the ```CMakeLists.txt``` file such that the first comparison of ```${CMAKE_SYSTEM_NAME}``` with the string ```"Linux"``` instead compares to the string ```"Darwin"```. You can link OpenCL applications against the ICD by specifying ```-lOpenCL``` in your linker flags, instead of ```-framework OpenCL```. Apple's OpenCL implementation does not yet support the OpenCL ICD, and so applications linked in this way will not be able to use the Apple OpenCL platform. There is a [project here](https://github.com/jrprice/ocl_icd_wrapper) which allows the Apple OpenCL platform to be used via the ICD.
+To build the OpenCL ICD loader on OS X, modify the ```CMakeLists.txt``` file such that the first comparison of ```${CMAKE_SYSTEM_NAME}``` with the string ```"Linux"``` instead compares to the string ```"Darwin"```. You can link OpenCL applications against the ICD loader by specifying ```-lOpenCL``` in your linker flags, instead of ```-framework OpenCL```. Apple's OpenCL implementation does not yet support the OpenCL ICD interface, and so applications linked in this way will not be able to use the Apple OpenCL platform. There is a [project here](https://github.com/jrprice/ocl_icd_wrapper) which allows the Apple OpenCL platform to be used via the ICD interface.
 
 If you encounter any problems whilst building Oclgrind, please raise an issue on the GitHub Issues page:
 https://github.com/jrprice/Oclgrind/issues
