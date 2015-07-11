@@ -13,14 +13,16 @@ void instructionExecuted(const WorkItem *workItem, const llvm::Instruction *inst
 void kernelBegin(const KernelInvocation *kernelInvocation);
 void kernelEnd(const KernelInvocation *kernelInvocation);
 void log(MessageType type, const char *message);
-void memoryAllocated(const Memory *memory, size_t address, size_t size, cl_mem_flags flags);
+void memoryAllocated(const Memory *memory, size_t address, size_t size, cl_mem_flags flags, const uint8_t *initData);
 void memoryAtomicLoad(const Memory *memory, const WorkItem *workItem, AtomicOp op, size_t address, size_t size);
 void memoryAtomicStore(const Memory *memory, const WorkItem *workItem, AtomicOp op, size_t address, size_t size);
 void memoryDeallocated(const Memory *memory, size_t address);
 void memoryLoad(const Memory *memory, const WorkItem *workItem, size_t address, size_t size);
 void memoryLoad(const Memory *memory, const WorkGroup *workGroup, size_t address, size_t size);
+void memoryMap(const Memory *memory, size_t address, size_t offset, size_t size, cl_map_flags flags);
 void memoryStore(const Memory *memory, const WorkItem *workItem, size_t address, size_t size, const uint8_t *storeData);
 void memoryStore(const Memory *memory, const WorkGroup *workGroup, size_t address, size_t size, const uint8_t *storeData);
+void memoryUnmap(const Memory *memory, size_t address, const void *ptr);
 void workGroupBarrier(const WorkGroup *workGroup, uint32_t flags);
 void workGroupBegin(const WorkGroup *workGroup);
 void workGroupComplete(const WorkGroup *workGroup);
