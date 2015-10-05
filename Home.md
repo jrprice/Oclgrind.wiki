@@ -13,6 +13,14 @@ At present, Oclgrind includes support for the following features:
 
 Oclgrind is being developed by James Price and Simon McIntosh-Smith of the University of Bristol, and is provided under a 3-clause BSD license. Contributions in the form of bug reports, feature suggestions and pull-requests are always welcome. Please get in touch by raising bugs on the [GitHub issues page](https://github.com/jrprice/Oclgrind/issues) or by [emailing the developer](mailto:j.price@bristol.ac.uk).
 
+### Additional Information
+
+A paper describing the implementation of Oclgrind and some of its tools was presented at [IWOCL](http://www.iwocl.org) at Stanford University, in May 2015. A [video of the presentation is available here](https://www.youtube.com/watch?v=J2LSVtybX8g).
+
+The paper itself is available via the ACM conference proceedings for IWOCL'15, and can be cited as below:
+
+    <TBD>
+
 ### User Guides
 * [Building and Installing](https://github.com/jrprice/Oclgrind/wiki/Building-and-Installing)
 * [Using Oclgrind](https://github.com/jrprice/Oclgrind/wiki/Using-Oclgrind)
