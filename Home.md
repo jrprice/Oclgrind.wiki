@@ -17,9 +17,26 @@ Oclgrind is being developed by James Price and Simon McIntosh-Smith of the Unive
 
 A paper describing the implementation of Oclgrind and some of its tools was presented at [IWOCL](http://www.iwocl.org) at Stanford University, in May 2015. A [video of the presentation is available here](https://www.youtube.com/watch?v=J2LSVtybX8g).
 
-The paper itself is available via the ACM conference proceedings for IWOCL'15, and can be cited as below:
+The paper itself is available via the [ACM conference proceedings for IWOCL'15](http://dl.acm.org/citation.cfm?id=2791333&CFID=566001768&CFTOKEN=39071560), and can be cited as below:
 
-    <TBD>
+    @inproceedings{Price:2015:OEO:2791321.2791333,
+     author = {Price, James and McIntosh-Smith, Simon},
+     title = {Oclgrind: An Extensible OpenCL Device Simulator},
+     booktitle = {Proceedings of the 3rd International Workshop on OpenCL},
+     series = {IWOCL '15},
+     year = {2015},
+     isbn = {978-1-4503-3484-6},
+     location = {Palo Alto, California},
+     pages = {12:1--12:7},
+     articleno = {12},
+     numpages = {7},
+     url = {http://doi.acm.org/10.1145/2791321.2791333},
+     doi = {10.1145/2791321.2791333},
+     acmid = {2791333},
+     publisher = {ACM},
+     address = {New York, NY, USA},
+     keywords = {GPGPU, OpenCL, SPIR, debugging, simulation},
+    }
 
 ### User Guides
 * [Building and Installing](https://github.com/jrprice/Oclgrind/wiki/Building-and-Installing)
