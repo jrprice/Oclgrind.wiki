@@ -1,4 +1,4 @@
-This page provides information about building Oclgrind from source. Binary packages for various operating systems are released periodically on the [GitHub Releases page](https://github.com/jrprice/Oclgrind/releases).
+This page provides information about building Oclgrind from source. Binary packages for various operating systems are released periodically on the [GitHub Releases page](https://github.com/jrprice/Oclgrind/releases). Releases are also available on Debian/Ubuntu systems via `apt-get install oclgrind`.
 
 ### Prerequisites
 To build this project, you will require LLVM and Clang 3.6 (or newer) development libraries and headers. With some modifications, it may also be possible to use older versions of LLVM. If building LLVM from source, it is recommended to enable optimizations to improve the performance of Oclgrind (configure with ```--enable-optimized```, or set ```CMAKE_BUILD_TYPE``` to ```RelWithDebInfo```).
