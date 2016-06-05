@@ -25,7 +25,7 @@ During kernel creation, you may receive an error such as this:
     OCLGRIND FATAL ERROR (../src/core/WorkItem.cpp:1493)
     Undefined external function: user_function
 
-This is potentially caused by misuse of the `inline` keyword, which in C99 (from which OpenCL C is derived) behaves differently than in C++ or in GCC's C89 mode. In short, `inline` is *not* simply an function attribute that can be added to give a hint to the compiler, and using it like this will cause the above error. See more [here](http://clang.llvm.org/compatibility.html#inline).
+This is potentially caused by misuse of the `inline` keyword, which in C99 (from which OpenCL C is derived) behaves differently than in C++ or in GCC's C89 mode. In short, `inline` is *not* simply a function attribute that can be added to give a hint to the compiler, and using it like this will cause the above error. See more [here](http://clang.llvm.org/compatibility.html#inline).
 
 To resolve this, remove the `inline` keyword from any user-defined function, declare them as `static inline`, or provide a second, external, non-inline definition of your function.
 
