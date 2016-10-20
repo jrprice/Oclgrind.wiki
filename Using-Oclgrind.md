@@ -120,5 +120,10 @@ By default, Oclgrind will ignore data-races where the same data is being written
 
 
 ***
+**--uninitialized** (or **OCLGRIND_UNINITIALIZED=1**)  
+Check for uses of uninitialized memory.
+
+
+***
 **-v --version**  
 Display version information
