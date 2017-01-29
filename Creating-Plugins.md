@@ -63,7 +63,7 @@ extern "C"
 
 On Linux we can compile this plugin into a dynamic library with the following command:
 
-    c++ -shared -fPIC -std=c++11 -O3 -Wall InstTracer.cpp -loclgrind -o libInstTracer.so
+    c++ -shared -fPIC -fno-rtti -std=c++11 -O3 -Wall InstTracer.cpp -loclgrind -o libInstTracer.so
 
 We can then load this plugin when running Oclgrind as follows:
 
