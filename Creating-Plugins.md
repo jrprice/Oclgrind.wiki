@@ -61,6 +61,14 @@ extern "C"
 }
 ```
 
+On Linux we can compile this plugin into a dynamic library with the following command:
+
+    c++ -shared -fPIC -std=c++11 -O3 -Wall InstTracer.cpp -loclgrind -o libInstTracer.so
+
+We can then load this plugin when running Oclgrind as follows:
+
+    oclgrind --plugins /path/to/plugin/libInstTracer.so ./my_application
+
 Additional example plugins can be found in `src/plugins/` (note that these plugins are compiled into Oclgrind and do not have dynamic plugin loading points).
 
 The simulation performed by Oclgrind uses multithreading to improve performance, which means that the plugin callbacks may be called from multiple threads concurrently. Plugins need to implement their callbacks in a thread safe manner, or signal to Oclgrind that they are not thread safe by overriding the `Plugin::isThreadSafe()` function and returning `false`. The latter approach will cause the entire simulation to be serialised.
