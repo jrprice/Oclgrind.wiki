@@ -1,4 +1,4 @@
-This page provides information about building Oclgrind from source. Binary packages for various operating systems are released periodically on the [GitHub Releases page](https://github.com/jrprice/Oclgrind/releases). Releases are also available on Debian/Ubuntu systems via `apt-get install oclgrind`.
+This page provides information about building Oclgrind from source. Binary packages for various operating systems are released periodically on the [GitHub Releases page](https://github.com/jrprice/Oclgrind/releases). Releases are also available on Debian/Ubuntu systems via `apt-get install oclgrind`, and on macOS via [Homebrew](https://formulae.brew.sh/formula/oclgrind).
 
 ### Prerequisites
 To build this project, you will need LLVM and Clang 3.6 (or newer)
