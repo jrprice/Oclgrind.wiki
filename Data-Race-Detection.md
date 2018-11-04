@@ -17,6 +17,6 @@ If Oclgrind encounters a data-race while executing your code, it will output a d
 
 This indicates the two work-items involved in the race, and which instruction and source-line they were each executing.
 
-There are some limitations with data-race detection which mean that Oclgrind will not be able to catch _all_ data-races. In particular, there are some known issues surrounding detection of races that involve a mixture of atomic and non-atomic operations across different work-groups, and the ```atomic_cmpxchg``` builtin is currently excluded from race detection completely. Oclgrind can only report data-races that it observes when running the kernel, and so there could also be many data-races that occur with a different set of inputs or execution configuration.
+Note that Oclgrind can only report data-races that it observes when running a particular instance of a kernel, and so it's possible to have undetected data-races that would only occur with a different set of inputs or execution configuration.
 
 By default, Oclgrind will ignore data-races where the same data is being written by multiple work-items, since this situation occurs in real codes. To prevent Oclgrind from filtering these races, you can supply the ```--uniform-writes``` flag when running it.
