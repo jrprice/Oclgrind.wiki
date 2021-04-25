@@ -1,7 +1,7 @@
 This page provides information about building Oclgrind from source. Binary packages for various operating systems are released periodically on the [GitHub Releases page](https://github.com/jrprice/Oclgrind/releases). Releases are also available on Debian/Ubuntu systems via `apt-get install oclgrind`, and on macOS via [Homebrew](https://formulae.brew.sh/formula/oclgrind).
 
 ### Prerequisites
-To build this project, you will need LLVM and Clang 3.6 (or newer)
+To build this project, you will need LLVM and Clang 11.0 (or newer)
 development libraries and headers. If you build LLVM from source, it
 is recommended to enable optimizations to significantly improve the
 performance of Oclgrind (set `CMAKE_BUILD_TYPE` to `Release` or
@@ -53,7 +53,7 @@ CMake will generate a `RUN_TESTS` project in Visual Studio which can be used to 
 ### Additional Notes
 If you wish to use the OpenCL ICD loader and it is not already present on your system, you can download and build the sources from [here](https://github.com/KhronosGroup/OpenCL-ICD-Loader).
 
-To build the OpenCL ICD loader on OS X, modify the ```CMakeLists.txt``` file such that the first comparison of ```${CMAKE_SYSTEM_NAME}``` with the string ```"Linux"``` instead compares to the string ```"Darwin"```. You can link OpenCL applications against the ICD loader by specifying ```-lOpenCL``` in your linker flags, instead of ```-framework OpenCL```. Apple's OpenCL implementation does not yet support the OpenCL ICD interface, and so applications linked in this way will not be able to use the Apple OpenCL platform.
+On macOS, you can link OpenCL applications against the ICD loader by specifying ```-lOpenCL``` in your linker flags, instead of ```-framework OpenCL```. Apple's OpenCL implementation does not yet support the OpenCL ICD interface, and so applications linked in this way will not be able to use the Apple OpenCL platform.
 
 If you encounter any problems whilst building Oclgrind, please raise an issue on the GitHub Issues page:
 https://github.com/jrprice/Oclgrind/issues
