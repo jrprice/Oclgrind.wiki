@@ -1,13 +1,13 @@
 This page provides information about building Oclgrind from source. Binary packages for various operating systems are released periodically on the [GitHub Releases page](https://github.com/jrprice/Oclgrind/releases). Releases are also available on Debian/Ubuntu systems via `apt-get install oclgrind`, and on macOS via [Homebrew](https://formulae.brew.sh/formula/oclgrind).
 
 ### Prerequisites
-To build this project, you will need LLVM and Clang 11.0 (or newer)
+To build this project, you will need LLVM and Clang 18.0 (or newer)
 development libraries and headers. If you build LLVM from source, it
 is recommended to enable optimizations to significantly improve the
 performance of Oclgrind (set `CMAKE_BUILD_TYPE` to `Release` or
 `RelWithDebInfo`).
 
-You will need to use a compiler that supports C++11. Python should
+You will need to use a compiler that supports C++17. Python should
 also be available in order to run the test suite.
 
 ### Building Oclgrind on Linux or OS X
@@ -34,7 +34,7 @@ If installing to a non-system location, you should add the `bin/` directory to t
 
 
 ### Building Oclgrind on Windows
-Building Oclgrind on Windows requires Visual Studio 2013 (or newer), and Windows 7 (or newer). Compiling against recent versions of LLVM may require Visual Studio 2015.
+Building Oclgrind on Windows requires Visual Studio 2017 (or newer).
 
 When configuring the CMake build, you may be prompted to supply a value for the `LLVM_DIR` parameter. This should be set to the directory containing your LLVM installation's `LLVMConfig.cmake` file (for example `C:\Program Files\LLVM\lib\cmake\llvm`). If Clang is installed separately to LLVM, then you may also be prompted to supply a path in the `CLANG_ROOT` parameter, which should be the root of your Clang installation (containing the `bin/`, `lib/` and `include/` directories).
 
